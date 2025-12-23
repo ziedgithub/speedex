@@ -1,3 +1,4 @@
+using Speedex.Domain.AbuseReports.Repositories;
 using Speedex.Domain.Returns.Repositories;
 using Speedex.Infrastructure;
 
@@ -16,7 +17,8 @@ public static class InfrastructureBootstrap
     private static IServiceCollection RegisterRepositories(this IServiceCollection services)
     {
         services
-            .AddSingleton<IReturnRepository, InMemoryReturnRepository>();
+            .AddSingleton<IReturnRepository, InMemoryReturnRepository>()
+            .AddSingleton<IReportsRepository, InMemoryReportsRepository>();
 
         return services;
     }
